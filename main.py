@@ -36,6 +36,7 @@ def _num(c):
 def _loop(s):
     out = bytearray()
     append = out.append
+    num = _NUM
     prev = s[0]
     c = 1
     for ch in s[1:]:
@@ -43,11 +44,11 @@ def _loop(s):
             c += 1
         else:
             append(prev)
-            out += _num(c)
+            out += num[c] if c < 1000 else str(c).encode()
             prev = ch
             c = 1
     append(prev)
-    out += _num(c)
+    out += num[c] if c < 1000 else str(c).encode()
     return bytes(out)
 
 
